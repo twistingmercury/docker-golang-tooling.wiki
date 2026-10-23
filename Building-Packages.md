@@ -22,7 +22,7 @@ Save this as `build/Dockerfile`. The module files come first, so the download
 layer stays cached until a `go.mod` or `go.sum` changes:
 
 ```dockerfile
-FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:c0d4ae73afa6c491cfc280802d3539d82937603f7abccc270a797c0ecfe1a159 AS verify
+FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:46e4b0153567d0e3bc4de05fed349c4353d975be2421a997d38b3219815b7b50 AS verify
 
 WORKDIR /workspace
 
@@ -52,7 +52,7 @@ package with its own dependencies. Put each module's files in the list, and
 loop over the list for the per-module steps:
 
 ```dockerfile
-FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:c0d4ae73afa6c491cfc280802d3539d82937603f7abccc270a797c0ecfe1a159 AS verify
+FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:46e4b0153567d0e3bc4de05fed349c4353d975be2421a997d38b3219815b7b50 AS verify
 
 ARG MODULES="src src/ext"
 

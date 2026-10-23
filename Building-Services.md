@@ -26,7 +26,7 @@ start there. The service's module lives in `src/`:
 #------------------------------------------------------------
 # Stage 1: generate docs, run checks and tests, build the binary
 #------------------------------------------------------------
-FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:c0d4ae73afa6c491cfc280802d3539d82937603f7abccc270a797c0ecfe1a159 AS build
+FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:46e4b0153567d0e3bc4de05fed349c4353d975be2421a997d38b3219815b7b50 AS build
 
 ARG TARGETOS=linux
 ARG TARGETARCH=amd64

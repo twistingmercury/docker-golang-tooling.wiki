@@ -21,7 +21,7 @@ Save this as `build/Dockerfile`. It assumes the module lives in `src/` and the
 main package is `./cmd/main`:
 
 ```dockerfile
-FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:c0d4ae73afa6c491cfc280802d3539d82937603f7abccc270a797c0ecfe1a159 AS builder
+FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:46e4b0153567d0e3bc4de05fed349c4353d975be2421a997d38b3219815b7b50 AS builder
 
 ARG BUILD_VER=dev
 
