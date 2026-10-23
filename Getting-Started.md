@@ -28,7 +28,7 @@ Pin the tag and the digest. The tag says which Go version you get, and the
 digest says which build of that tag:
 
 ```dockerfile
-FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:60a777759a496e462a953a9d17e2ae4b85d00ed9b0f2a8b040515e9774a6aaae AS build
+FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:d9246e817f7288970bc956e6e41fabec69bb4be10eb287c9b14f4ca769fd5a05 AS build
 ```
 
 Pick a tag whose Go version is at least the `go` line in your `go.mod`. The
@@ -47,7 +47,7 @@ Here's a minimal build stage. Each `RUN` line is a gate. Copy the module files
 first, so the download step is cached until they change:
 
 ```dockerfile
-FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:60a777759a496e462a953a9d17e2ae4b85d00ed9b0f2a8b040515e9774a6aaae AS build
+FROM ghcr.io/twistingmercury/golang-tooling:go1.27.3@sha256:d9246e817f7288970bc956e6e41fabec69bb4be10eb287c9b14f4ca769fd5a05 AS build
 
 WORKDIR /workspace
 
