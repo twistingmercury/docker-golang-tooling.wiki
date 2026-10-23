@@ -18,6 +18,7 @@ covers the basics of the image. This page shows how to use it.
 - [The build stage](#the-build-stage)
 - [The build script](#the-build-script)
 - [First build](#first-build)
+- [Running it in GitHub Actions](#running-it-in-github-actions)
 - [Where next](#where-next)
 
 ## Pin the image
@@ -119,6 +120,36 @@ chmod +x build/build.sh
 
 If a `RUN` line fails, the build stops there and prints the output of the failing
 step. Fix the code and run it again.
+
+## Running it in GitHub Actions
+
+[Back to contents](#contents)
+
+CI runs the same script, so a green build here means a green build there. The
+runner already has Docker, so the workflow only checks out the code and runs
+`build.sh`:
+
+```yaml
+name: Build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./build/build.sh
+```
+
+The runner doesn't `chmod` anything, so commit `build/build.sh` with its
+executable bit set. The checkout is shallow, so `build.sh` finds no tags and
+falls back to `dev` for `BUILD_VER`.
 
 ## Where next
 
