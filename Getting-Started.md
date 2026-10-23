@@ -130,11 +130,17 @@ runner already has Docker, so the workflow only checks out the code and runs
 `build.sh`:
 
 ```yaml
-name: Build
+name: CI
 
 on:
   push:
+    branches:
+      - develop
+      - main
   pull_request:
+    branches:
+      - develop
+      - main
 
 permissions:
   contents: read
@@ -144,12 +150,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # full history, so build.sh can find the newest tag
+
       - run: ./build/build.sh
 ```
 
 The runner doesn't `chmod` anything, so commit `build/build.sh` with its
-executable bit set. The checkout is shallow, so `build.sh` finds no tags and
-falls back to `dev` for `BUILD_VER`.
+executable bit set. `fetch-depth: 0` pulls the full history and tags. Without
+it the checkout is shallow, and `build.sh` falls back to `dev` for `BUILD_VER`.
 
 ## Where next
 
